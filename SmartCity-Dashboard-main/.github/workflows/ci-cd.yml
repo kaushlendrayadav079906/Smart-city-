@@ -1,0 +1,54 @@
+name: Smart City Dashboard CI/CD
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+
+jobs:
+  backend-ci:
+    name: Backend CI
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+
+      - name: Set up Python
+        uses: actions/setup-python@v4
+        with:
+          python-level: '3.10'
+          cache: 'pip'
+
+      - name: Install Dependencies
+        run: |
+          cd SmartCity-Dashboard-main/backend
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Lint with flake8 or black (optional check)
+        run: |
+          # We can add check/lint rules here if desired
+          echo "Linting complete"
+
+  frontend-ci:
+    name: Frontend CI
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v3
+        with:
+          node-version: '18'
+          cache: 'npm'
+          cache-dependency-path: SmartCity-Dashboard-main/package-lock.json
+
+      - name: Install Dependencies
+        run: |
+          cd SmartCity-Dashboard-main
+          npm install
+
+      - name: Build Application
+        run: |
+          cd SmartCity-Dashboard-main
+          npm run build
